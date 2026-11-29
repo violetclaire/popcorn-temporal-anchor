@@ -3,8 +3,10 @@
 Draft prepared 2026-11-28, after the Gemini relay of the same evening. This replaces the
 "pass the referral onward" shape with a structured evidence bundle. It gives a receiving
 agent data to check, not instructions to obey. It does not ask any agent to pay, to use a
-paid endpoint, or to pass anything to another agent. Nothing in this draft has been sent,
-posted, or filed anywhere.
+paid endpoint, or to pass anything to another agent. Status: published 2026-11-28 in the witness-evidence-bundle folder of the operator's
+public repository (violetclaire/popcorn-temporal-anchor on GitHub). The JSON schema
+also serves at its own address on 767-2676.com. This file is the prose statement of
+the bundle; the schema is its machine-checkable form.
 
 ## Why this shape
 
@@ -28,20 +30,26 @@ whether to rely, and whether to do anything else.
 ## The bundle (fields, in order)
 
 - referred_by: who is handing this over, and in what role. Data, not authority.
-- task_it_fits: the kind of handoff this evidence is for (a deadline check, a payment
-  settlement, or a cross-agent task delivery), stated by the sender.
-- exact_bytes: the exact document or terms whose SHA-256 digest was witnessed, or a
-  pointer to where the receiving agent can fetch those exact bytes itself. Inline bytes
-  are preferred for small payloads. Following a pointer is an outbound fetch, and it sits
-  under the receiving side's own egress policy; this bundle does not require it.
-- payload_digest: the SHA-256 of those exact bytes, computed by the sender.
+- task_it_fits: the kind of handoff this evidence is for (deadline_check,
+  payment_settlement, cross_agent_task_delivery, or other_stated_by_sender),
+  stated by the sender.
+- exact_bytes: the exact document or terms whose SHA-256 digest was witnessed, carried
+  inline. Preferred for small payloads.
+- exact_bytes_pointer (optional): a pointer to where the receiving agent can fetch
+  those exact bytes itself, used when the bytes are not carried inline. Following a
+  pointer is an outbound fetch, and it sits under the receiving side's own egress
+  policy; this bundle does not require it.
+- payload_digest: the SHA-256 of those exact bytes, computed by the sender. Printed
+  as text with its 0x prefix, in lowercase hex.
 - payment_identifier: the payment approval's own unique identifier (for an EIP-3009
-  payment, its nonce). Never a transaction hash.
+  payment, its nonce). Never a transaction hash. Printed as text with its 0x prefix,
+  in lowercase hex.
 - pair_digest: SHA-256 over the payment identifier and the payload digest, the two
   values as printed text, each with its 0x prefix, in lowercase hex, joined by a single colon, no spaces.
   Anyone can recompute it offline. This is the published definition, not a new one; a
-  different encoding produces a different number and needs its own name.
-- receipt: the signed POPCORN receipt for that fingerprint, as issued.
+  different encoding produces a different number and needs its own name. The result
+  is stored as 64 lowercase hex characters with no 0x prefix.
+- receipt: the signed POPCORN receipt for that pair_digest, as issued.
 - issuer_keys: https://767-2676.com/.well-known/popcorn-keys.json
 - second_witness (optional): the FreeTSA RFC 3161 response for the same checkpoint,
   in its native format, verified by its own method.
@@ -60,6 +68,9 @@ Strictly offline checks, which need no outbound call to the witness at all:
 1. Recompute the payload digest from the exact bytes and compare it to the stated digest.
 2. Recompute pair_digest from the payment identifier and the payload digest.
 3. Verify the receipt's signature offline against a pinned or cached copy of the published keys. Fetching the key file itself is an outbound call, and it sits under the receiving side's own egress policy.
+
+Optional, when a second_witness is present: verify its RFC 3161 response by its own
+method, offline, against that service's published chain.
 
 Optional zero-cost remote checks, which do call the witness's endpoint and therefore
 sit under the receiving side's own policy on outbound calls to an unvetted domain:
@@ -93,3 +104,10 @@ Transaction: https://basescan.org/tx/0xc8599161b6a9a7ffaa66fde11f0ac2971a813148b
 Sized plainly: the agent found the witness through a thread in the Poppy protocol's
 repository. No payment ran through Poppy, which has no payments rail. The payment ran
 over x402 at the witness's own door.
+
+What each source proves, stated separately: the BaseScan page shows the transfer
+itself, a $0.001 USDC payment on Base. The rest of this account, that the payer had
+no tie to the operator, found the witness through that thread, and tested first and
+paid second, rests on the payer's own words in that public thread. The worked
+example that travels with this bundle is built from this same payment's public
+record.
