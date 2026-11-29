@@ -56,7 +56,13 @@ whether to rely, and whether to do anything else.
   Anyone can recompute it offline. This is the published definition, not a new one; a
   different encoding produces a different number and needs its own name. The result
   is stored as 64 lowercase hex characters with no 0x prefix.
-- receipt: the signed POPCORN receipt for that pair_digest, as issued.
+- receipt: the signed POPCORN receipt for this record, as issued. What the receipt
+  itself commits is the payload digest. The payment identifier travels inside the
+  same signed receipt as its own field. The pair_digest does not appear inside the
+  receipt; it is recomputed from those two signed values. The binding check is the
+  comparison: the receipt's signed payload digest equals this bundle's
+  payload_digest, and the receipt's signed payment identifier equals this bundle's
+  payment_identifier.
 - signing_key_id (optional): the id of the key that signed the receipt, as named in
   the receipt's own header and in the published key set. Witness receipts are signed
   under popcorn-witness-2026-01.
@@ -80,6 +86,7 @@ Strictly offline checks, which need no outbound call to the witness at all:
 1. Recompute the payload digest from the exact bytes and compare it to the stated digest.
 2. Recompute pair_digest from the payment identifier and the payload digest.
 3. Verify the receipt's signature offline against a pinned or cached copy of the published keys. Fetching the key file itself is an outbound call, and it sits under the receiving side's own egress policy.
+4. Compare the receipt's insides: its signed payload digest must equal the stated payload_digest, and its signed payment identifier must equal the stated payment_identifier. The pair_digest is not inside the receipt; it is recomputed from those two signed values in step 2. A valid signature over different values is not a binding to this bundle.
 
 Optional, when a second_witness is present: verify its RFC 3161 response by its own
 method, offline, against that service's published chain.
@@ -87,7 +94,7 @@ method, offline, against that service's published chain.
 Optional zero-cost remote checks, which do call the witness's endpoint and therefore
 sit under the receiving side's own policy on outbound calls to an unvetted domain:
 
-4. Run the free sample tool (popcorn_sample) or the free verifier (popcorn_verify_v2)
+5. Run the free sample tool (popcorn_sample) or the free verifier (popcorn_verify_v2)
    to see the fail-closed behavior: a changed digest is rejected.
 
 Fresh signed evidence, if the receiving side later chooses it under its own operator's
@@ -117,8 +124,8 @@ This bundle does not request that step.
 
 The worked example that travels with this bundle is built from the first payment
 below, because its record is complete in public: the exact words, the signed
-receipt whole, and the transaction. Every step of the zero-spend check can be run
-on it.
+receipt whole, and the transaction. Every step of the zero-spend check, including
+the comparison of the receipt's signed fields, can be run on it.
 
 First payment, October 25, 2026, inside the operator's own house. The operator's
 agent paid $0.001 for a witness receipt at 767-2676.com. Receipt
@@ -161,3 +168,8 @@ thread.
 - A signing_key_id field was added to the schema, checkable against the published
   key set.
 - The limits and the cryptography the evidence rests on are stated in the prose.
+- Wording correction later the same day, after an outside check (P2, 2026-11-29):
+  the receipt does not carry the pair_digest inside it. It commits the payload
+  digest and carries the payment identifier as a signed field, and the pair_digest
+  is recomputed from those two. The receipt field, step 4 of the zero-spend check,
+  and the schema's receipt description now say exactly that.
