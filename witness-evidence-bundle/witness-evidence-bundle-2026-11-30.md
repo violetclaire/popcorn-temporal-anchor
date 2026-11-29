@@ -106,6 +106,9 @@ the rotation test changes headers only and does not claim a valid new signature.
 
 ## Publication
 
+Published successfully; see [the deployment record](deployment-2026-11-30.md)
+for live checks, immutable hashes, and the necessary single static-route addition.
+
 Publish the new schema at its own canonical URL while retaining the old URL's
 exact bytes. GitHub publication alone does not update the live domain. Verify
 both URLs independently and compare the old response with the pre-change byte
