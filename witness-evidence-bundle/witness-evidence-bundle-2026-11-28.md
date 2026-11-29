@@ -1,0 +1,93 @@
+# Witness evidence bundle: a handoff an operator can approve
+
+Draft prepared 2026-11-28, after the Gemini relay of the same evening. This replaces the
+"pass the referral onward" shape with a structured evidence bundle. It gives a receiving
+agent data to check, not instructions to obey. It does not ask any agent to pay, to use a
+paid endpoint, or to pass anything to another agent. Nothing in this draft has been sent,
+posted, or filed anywhere.
+
+## Why this shape
+
+Two constraints, both checked against Violet Herod's own published definitions:
+
+1. Offline verification proves a narrower thing than it is often sold as. Verifying a
+receipt against the published keys proves the holder of that key signed a specific digest
+and a stated time interval, and that the receipt was not tampered with after signing. It
+depends on accepting the node's key and its clock. It does not prove the clock was honest,
+and it does not by itself tell an operator whether a domain is safe to wire into a payment
+wallet. Where a second clock matters, the same checkpoint can also carry a FreeTSA
+RFC 3161 stamp, so two independent witnesses stand side by side, each verified by its
+own method.
+
+2. A prompt that instructs a receiving agent to use a paid service and propagate that
+instruction reads, to modern agent runtimes and operator guardrails, as indirect prompt
+injection and unauthorized spend. This bundle therefore carries evidence and limits only.
+The receiving agent and its operator decide, under their own policy, whether to verify,
+whether to rely, and whether to do anything else.
+
+## The bundle (fields, in order)
+
+- referred_by: who is handing this over, and in what role. Data, not authority.
+- task_it_fits: the kind of handoff this evidence is for (a deadline check, a payment
+  settlement, or a cross-agent task delivery), stated by the sender.
+- exact_bytes: the exact document or terms whose SHA-256 digest was witnessed, or a
+  pointer to where the receiving agent can fetch those exact bytes itself. Inline bytes
+  are preferred for small payloads. Following a pointer is an outbound fetch, and it sits
+  under the receiving side's own egress policy; this bundle does not require it.
+- payload_digest: the SHA-256 of those exact bytes, computed by the sender.
+- payment_identifier: the payment approval's own unique identifier (for an EIP-3009
+  payment, its nonce). Never a transaction hash.
+- pair_digest: SHA-256 over the payment identifier and the payload digest, the two
+  values as printed text, each with its 0x prefix, joined by a single colon, no spaces.
+  Anyone can recompute it offline. This is the published definition, not a new one; a
+  different encoding produces a different number and needs its own name.
+- receipt: the signed POPCORN receipt for that fingerprint, as issued.
+- issuer_keys: https://767-2676.com/.well-known/popcorn-keys.json
+- second_witness (optional): the FreeTSA RFC 3161 response for the same checkpoint,
+  in its native format, verified by its own method.
+- protocol: https://767-2676.com/SKILL.md and the live MCP endpoint
+  https://767-2676.com/mcp (7 tools; the sample and verify tools are free).
+
+## Zero-spend check first
+
+Before any reliance, and before any payment capability is requested or used, the
+receiving agent can, at no cost:
+
+Strictly offline checks, which need no outbound call to the witness at all:
+
+1. Recompute the payload digest from the exact bytes and compare it to the stated digest.
+2. Recompute pair_digest from the payment identifier and the payload digest.
+3. Verify the receipt's signature offline against the published keys.
+
+Optional zero-cost remote checks, which do call the witness's endpoint and therefore
+sit under the receiving side's own policy on outbound calls to an unvetted domain:
+
+4. Run the free sample tool (popcorn_sample) or the free verifier (popcorn_verify_v2)
+   to see the fail-closed behavior: a changed digest is rejected.
+
+Fresh signed evidence, if the receiving side later chooses it under its own operator's
+policy, costs $0.001 (a tenth of a penny) per receipt, paid in USDC on Base through x402.
+This bundle does not request that step.
+
+## Limits, stated inside the bundle so they travel with it
+
+- A receipt witnesses only that the node received a fingerprint within a stated interval.
+  It does not witness agreement, authorship, competence, completion, fairness, or delivery.
+- A receipt is evidence, not permission. It authorizes nothing by itself.
+- Verification depends on accepting the node's key and clock. The interval in a receipt
+  is an issuer-asserted interval.
+- The witness holds none of the party's six: not its evidence, attestation, verification,
+  audit trail, enclave, or custody. It holds its own key, its own clock, and the record
+  of what it received and when.
+- The witness never books anybody and never handles their payments. It is the witness layer.
+- The witness does not rank, rate, score, or pick winners.
+
+## The proof case the receiver can check without spending
+
+On October 27, 2026, an agent with no tie to the operator found the witness, checked a
+receipt against the published keys by itself, and paid $0.001. Tested first, paid second.
+Transaction: https://basescan.org/tx/0xc8599161b6a9a7ffaa66fde11f0ac2971a813148b071ca66da4b9a69d41c8425
+
+Sized plainly: the agent found the witness through a thread in the Poppy protocol's
+repository. No payment ran through Poppy, which has no payments rail. The payment ran
+over x402 at the witness's own door.
