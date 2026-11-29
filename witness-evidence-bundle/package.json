@@ -1,0 +1,15 @@
+{
+  "name": "@popcorn-temporal-anchor/witness-evidence-bundle",
+  "version": "2026.11.30",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "asn1js": "4.0.0",
+    "pkijs": "4.0.1"
+  }
+}

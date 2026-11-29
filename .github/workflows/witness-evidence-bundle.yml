@@ -1,0 +1,20 @@
+name: Witness evidence bundle compatibility
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: witness-evidence-bundle/package-lock.json
+      - run: npm ci --ignore-scripts
+        working-directory: witness-evidence-bundle
+      - run: npm test
+        working-directory: witness-evidence-bundle
