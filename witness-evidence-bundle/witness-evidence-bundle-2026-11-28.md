@@ -38,7 +38,7 @@ whether to rely, and whether to do anything else.
 - payment_identifier: the payment approval's own unique identifier (for an EIP-3009
   payment, its nonce). Never a transaction hash.
 - pair_digest: SHA-256 over the payment identifier and the payload digest, the two
-  values as printed text, each with its 0x prefix, joined by a single colon, no spaces.
+  values as printed text, each with its 0x prefix, in lowercase hex, joined by a single colon, no spaces.
   Anyone can recompute it offline. This is the published definition, not a new one; a
   different encoding produces a different number and needs its own name.
 - receipt: the signed POPCORN receipt for that fingerprint, as issued.
@@ -47,6 +47,8 @@ whether to rely, and whether to do anything else.
   in its native format, verified by its own method.
 - protocol: https://767-2676.com/SKILL.md and the live MCP endpoint
   https://767-2676.com/mcp (7 tools; the sample and verify tools are free).
+- limits: the limits stated in the section below. They are a field of this bundle, not
+  outside documentation, and they travel with it.
 
 ## Zero-spend check first
 
@@ -57,7 +59,7 @@ Strictly offline checks, which need no outbound call to the witness at all:
 
 1. Recompute the payload digest from the exact bytes and compare it to the stated digest.
 2. Recompute pair_digest from the payment identifier and the payload digest.
-3. Verify the receipt's signature offline against the published keys.
+3. Verify the receipt's signature offline against a pinned or cached copy of the published keys. Fetching the key file itself is an outbound call, and it sits under the receiving side's own egress policy.
 
 Optional zero-cost remote checks, which do call the witness's endpoint and therefore
 sit under the receiving side's own policy on outbound calls to an unvetted domain:
