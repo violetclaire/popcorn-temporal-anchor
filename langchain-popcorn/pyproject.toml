@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-popcorn"
+version = "0.1.0"
+description = "LangChain tools for POPCORN, the witness service at 767-2676.com run by Violet Herod (Briarwood). Free receipt verification tools, plus paid signed time and witness tools behind an explicit opt-in flag."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "LicenseRef-POPCORN-Read-and-Use-Terms" }
+authors = [
+    { name = "Violet Herod", email = "violet@briarwood.ai" },
+]
+keywords = ["langchain", "popcorn", "witness", "receipt", "mcp", "x402", "timestamp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "langchain-core>=0.3.0",
+    "pydantic>=2.0.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0.0"]
+
+[project.urls]
+Homepage = "https://767-2676.com/"
+Documentation = "https://767-2676.com/"
+Repository = "https://github.com/violetclaire/popcorn-temporal-anchor"
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_popcorn"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
