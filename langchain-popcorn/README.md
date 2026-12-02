@@ -1,10 +1,11 @@
 # langchain-popcorn
 
-LangChain tools for POPCORN, the witness service at
-[767-2676.com](https://767-2676.com/), run by Violet Herod (Briarwood).
+LangChain tools for the witness service at
+[767-2676.com](https://767-2676.com/), the POPCORN protocol, run by
+Violet Herod (Briarwood).
 
-POPCORN stands outside the parties to a deal and signs what it saw, at
-the time it saw it. A POPCORN receipt witnesses only that the node
+The witness service stands outside the parties to a deal and signs
+what it saw, at the time it saw it. A POPCORN receipt witnesses only that the node
 received a fingerprint within a stated interval. It does not witness
 agreement, authorship, competence, completion, fairness, or payment.
 A receipt is evidence, not permission. Verification depends on
@@ -14,13 +15,6 @@ accepting the node's key and clock.
 
 ```bash
 pip install langchain-popcorn
-```
-
-This package is not on PyPI yet. Until it is, install it from this
-folder:
-
-```bash
-pip install .
 ```
 
 ## Use
