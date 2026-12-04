@@ -42,7 +42,7 @@
       <name>The Pair Digest</name>
       <t>The pair digest is computed as:</t>
       <artwork>pair_digest = SHA-256( payment_identifier : payload_digest )</artwork>
-      <t>The two values enter the hash as printed text, each with its 0x prefix, in lowercase hex, joined by a single colon with no spaces. The construction is deterministic and recomputable by anyone, offline, from the two values alone. It is a commitment, not an authorization: it binds a settled payment approval to an approved revision of the work, and it grants no permission by itself.</t>
+      <t>The two values enter the hash as printed text, each with its 0x prefix, in lowercase hex, joined by a single colon with no spaces. The construction is deterministic and recomputable by anyone, offline, from the two values alone. It is a commitment, not an authorization: it binds the payment approval's identifier to the payload digest of the bytes handed over. The hash by itself establishes neither that a payment settled nor that an approval covered those bytes, and it grants no permission by itself.</t>
     </section>
     <section anchor="receipt">
       <name>The Receipt</name>
@@ -86,7 +86,8 @@
         <li>Recompute the payload digest from the exact bytes and compare it to the bundle's.</li>
         <li>Recompute the pair digest from the payment identifier and the payload digest, per <xref target="pairdigest"/>.</li>
         <li>Verify the receipt's signature against the witness's published keys.</li>
-        <li>Confirm the receipt covers the pair digest and check the receipt's stated time interval.</li>
+        <li>Read the payment identifier, the payload digest, and the pair digest out of the receipt's signed payload, and compare each one to the bundle's fields. All three must match exactly.</li>
+        <li>Check the receipt's stated time interval.</li>
         <li>For each additional witness entry, confirm its imprint equals the pair digest, and verify its proof by that issuer's own method.</li>
       </ol>
       <t>Structural acceptance of a bundle is not cryptographic verification. The bundle's own limits field states what has and has not been verified.</t>
