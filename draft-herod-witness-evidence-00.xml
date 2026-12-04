@@ -9,7 +9,7 @@
         <email>violet@briarwood.ai</email>
       </address>
     </author>
-    <date day="3" month="December" year="2026"/>
+    <date day="4" month="December" year="2026"/>
     <abstract>
       <t>When one agent hands work to another, the record of what was handed over is usually kept by one of the parties to the handoff. A record kept by a party asks to be trusted. This document describes a different shape: a witness, a service that is a party to no handoff, receives a fingerprint of the record and returns a signed receipt stating that the fingerprint was received inside a stated time interval. The receipt, the fingerprint, and the terms it binds are packaged in a bundle that anyone can check offline against the witness's published keys, without asking the witness or either party. The witness attests to one thing only: that a fingerprint arrived in an interval. It does not attest to authorship, agreement, competence, or completion.</t>
     </abstract>
