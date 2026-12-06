@@ -185,8 +185,14 @@ Input:
 
 ### `popcorn_hash`
 
-Hashes exact bytes locally and returns the SHA-256 digest plus byte length. It
-is free, local, and sends no network request.
+Hashes exact bytes and returns the SHA-256 digest plus byte length. It is
+free. Where it hashes depends on which server you connect to:
+
+- **Local stdio MCP from npm or this source checkout:** it hashes locally
+  and sends no network request.
+- **Hosted HTTP MCP at `https://767-2676.com/mcp`:** it hashes on the
+  server, and submitted text reaches the server. Hash private work locally
+  instead.
 
 Provide exactly one input form:
 
