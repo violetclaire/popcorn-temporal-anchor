@@ -1,17 +1,18 @@
-# Publish the sound clock and existing service pages
+# Publish the front page and existing service pages
 
-## 1. Publish the sound clock front page
+## 1. Publish the front page
 
-The standalone source for `/` is now [site/front-page/index.html](site/front-page/index.html).
-It presents NEED, YES, BOUNDARY, and TIME in the green and cream grid, with
-350, 440, 480, and 620 Hz respectively. The heading buttons play sound only
-after user interaction. The closing sentence is followed by the small links
-to /agents, /schedule, and /test-line.
+The source for `/` is now [site/operations-page/index.html](site/operations-page/index.html).
+The live homepage is titled "True Witness Here | POPCORN & leTAIN Operations"
+and is a long operations page, described in its own meta description as:
+"The complete POPCORN and leTAIN operations page: tools, $0.001 USDC receipts,
+verification, schedules, contracts, evidence, and service addresses in one
+readable document." It is not the earlier NEED, YES, BOUNDARY, and TIME
+sound-clock page.
 
-Follow [site/front-page/README.md](site/front-page/README.md) to publish the
-page, tone specification, and signal documentation. Append the provided
-llms addendum to the existing /llms.txt rather than replacing its contents.
-The old site/root-proof.patch files describe the previous homepage and
+Follow [site/operations-page/README.md](site/operations-page/README.md) to
+publish the page. The old site/front-page sound-clock files and the
+site/root-proof.patch files describe a previous homepage and
 are superseded for the front page.
 
 Retrieve the current deployed Worker before making the root-page change.
@@ -55,8 +56,7 @@ node --disable-warning=ExperimentalWarning --experimental-strip-types examples/w
 
 Then check only the public pages and files:
 
-- `/` shows the four sound-clock questions, matching 350/440/480/620 Hz attributes, and the three resource links.
-- The heading tones require interaction; nothing plays automatically.
+- `/` is titled "True Witness Here | POPCORN & leTAIN Operations" and shows the long POPCORN and leTAIN operations page: tools, $0.001 USDC receipts, verification, schedules, contracts, evidence, and service addresses in one readable document.
 - `/tone-spec.v1.json`, `/signal.md`, and the added `/llms.txt` mapping agree.
 - `/demo` shows `Valid signature. Closed window. STOP.`
 - `Flip byte 226` produces
