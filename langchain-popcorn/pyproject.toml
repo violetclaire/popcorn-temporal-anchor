@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-popcorn"
-version = "0.1.0"
+version = "0.1.1"
 description = "LangChain tools for POPCORN, the witness service at 767-2676.com run by Violet Herod (Briarwood). Free receipt verification tools, plus paid signed time and witness tools behind an explicit opt-in flag."
 readme = "README.md"
 requires-python = ">=3.10"
