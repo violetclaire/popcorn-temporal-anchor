@@ -23,7 +23,7 @@ Free tools (no wallet, no payment):
 | Tool | What it does |
 | --- | --- |
 | `popcorn_sample` | Runs the bundled evaluation: historical receipts verified, one-byte tamper controls rejected |
-| `popcorn_hash` | Hashes exact bytes locally and returns the SHA-256 digest |
+| `popcorn_hash` | Hashes exact bytes and returns the SHA-256 digest: in the local stdio package it hashes locally and sends no network request; at the hosted endpoint it hashes on the server, and submitted text reaches the server |
 | `popcorn_verify` | Verifies a temporal or witness receipt locally against caller-supplied keys |
 | `popcorn_verify_v2` | Verifies a POPCORN-WITNESS/2.0 (TAIN 2.0) receipt locally |
 | `popcorn_catalog` | Fetches the live service catalog, published keys, and public schemas; sends no payment |
@@ -76,10 +76,14 @@ Use a dedicated payer wallet with a small balance, and never commit the key.
 
 ### What is free and offline, and what depends on the paid service
 
-Free and offline: the sample evaluation, local hashing, and all receipt
-verification (`popcorn_sample`, `popcorn_hash`, `popcorn_verify`,
+Free and offline: the sample evaluation and all receipt
+verification (`popcorn_sample`, `popcorn_verify`,
 `popcorn_verify_v2`). Verification runs entirely on your machine against
 published keys and needs no account, no wallet, and no network call.
+`popcorn_hash` is also free: in the local stdio package it hashes locally
+and sends no network request; at the hosted endpoint it hashes on the
+server, and submitted text reaches the server, so hash private work
+locally instead.
 
 Paid: fresh evidence. A new signed time receipt (`popcorn_time`) and a new
 signed witness receipt (`popcorn_witness`) are issued by the live paid
@@ -535,7 +539,8 @@ POPCORN signs its commitment; the agent remains responsible for storing and
 transporting the task state itself.
 
 POPCORN exposes a narrow x402 HTTP service at `767-2676.com`. It is not an
-A2A server and does not expose a remote MCP endpoint. A separate local stdio
+A2A server. It does expose a remote MCP endpoint at
+`https://767-2676.com/mcp`. A separate local stdio
 MCP adapter is available as [`@violetclaire/popcorn-mcp`](https://www.npmjs.com/package/@violetclaire/popcorn-mcp).
 See [`/agents`](https://767-2676.com/agents) for installation, tool behavior,
 and the per-call payment approval contract. HTTP clients can also call the
