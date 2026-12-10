@@ -70,10 +70,10 @@
   "bugs": "https://github.com/violetclaire/popcorn-temporal-anchor/issues",
   "dependencies": {
     "@modelcontextprotocol/server": "2.3.1",
-    "@x402/evm": "2.24.0",
-    "@x402/fetch": "2.24.0",
+    "@x402/evm": "2.33.0",
+    "@x402/fetch": "2.33.0",
     "viem": "2.56.3",
-    "zod": "4.5.4"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "2.3.1",
