@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.violetclaire/popcorn-mcp",
   "title": "POPCORN MCP",
-  "description": "Prove what an agent did and when. Timestamp notary for AI agents: signed witness receipts, third-party attestation, timestamp proof. You check it.",
+  "description": "Prove what an agent did and when. Signed witness receipts for AI agents. You check it yourself.",
   "repository": {
     "url": "https://github.com/violetclaire/popcorn-temporal-anchor",
     "source": "github",
