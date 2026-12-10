@@ -8,7 +8,7 @@
     "source": "github",
     "subfolder": "packages/mcp"
   },
-  "version": "0.1.10",
+  "version": "0.1.11",
   "websiteUrl": "https://767-2676.com/agent-entry",
   "icons": [
     {
@@ -24,7 +24,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@violetclaire/popcorn-mcp",
-      "version": "0.1.10",
+      "version": "0.1.11",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

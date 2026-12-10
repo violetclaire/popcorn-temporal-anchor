@@ -15,7 +15,7 @@ wallet and returns `payment_sent: false`, `current_time_established: false`,
 and `authorization_granted: false`. It does not independently establish
 issuer-key trust or check on-chain settlement.
 
-The bundled npm 0.1.6 sample is a separate offline evaluation of historical
+The bundled npm 0.1.11 sample is a separate offline evaluation of historical
 receipts. It includes the eight-line schedule, two legacy pre-TAIN receipts,
 and a historical TAIN 2.0 receipt. The package exposes the `./sample` export
 with `popcornSample` and `popcornHandoff`.
@@ -42,7 +42,7 @@ node dist/packages/mcp/src/index.js --sample
 Run this release's bundled offline sample with:
 
 ```bash
-npx -y @violetclaire/popcorn-mcp@0.1.6 --sample
+npx -y @violetclaire/popcorn-mcp@0.1.11 --sample
 ```
 
 The bundled evaluation checks the eight-line task schedule and two legacy,
@@ -66,11 +66,11 @@ or a wallet setup, establish current time, or grant permission.
 
 ## Give another agent something it can check
 
-With npm 0.1.6, run:
+With npm 0.1.11, run:
 
 ```sh
-npx -y @violetclaire/popcorn-mcp@0.1.6 --handoff > handoff.json
-npx -y @violetclaire/popcorn-mcp@0.1.6 verify-v2 handoff.json
+npx -y @violetclaire/popcorn-mcp@0.1.11 --handoff > handoff.json
+npx -y @violetclaire/popcorn-mcp@0.1.11 verify-v2 handoff.json
 ```
 
 The first command verifies the bundled version 2 example and exports its exact
@@ -81,7 +81,7 @@ permission. For production evidence, each receiver selects trusted issuer keys
 independently. The verifier does not check on-chain settlement.
 
 The `@violetclaire/popcorn-mcp/sample` export provides `popcornSample` and
-`popcornHandoff` for consumers of npm 0.1.6 and this source build.
+`popcornHandoff` for consumers of npm 0.1.11 and this source build.
 
 [Exa discovery](../../integrations/README.md) provides the same path from finding
 the service to trying and sharing checkable evidence.
@@ -146,7 +146,7 @@ Input: `{}`. The result depends on which server you connect to:
 - **Hosted HTTP MCP at `https://767-2676.com/mcp`:** verifies the historical
   October 14, 2026 TAIN 2.0 receipt and rejects the changed-digest control.
   It sends no payment and establishes neither current time nor authorization.
-- **Local stdio MCP from npm 0.1.6 or this source checkout:** checks the
+- **Local stdio MCP from npm 0.1.11 or this source checkout:** checks the
   bundled eight-line schedule, two historical pre-TAIN receipt examples,
   and their tamper controls, plus the historical October 14, 2026 TAIN 2.0
   receipt, rejecting changed payload bytes and an altered signature. It makes

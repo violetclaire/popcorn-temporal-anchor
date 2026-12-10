@@ -5,12 +5,12 @@
 - Display name: POPCORN MCP
 - Registry name: `io.github.violetclaire/popcorn-mcp`
 - npm package: `@violetclaire/popcorn-mcp`
-- Registry metadata version prepared for publication: `0.1.10`
-- npm package version: `0.1.6`
+- Registry metadata version prepared for publication: `0.1.11`
+- npm package version: `0.1.11`
 - Tagline: agents checking their watch
 - Transport: stdio
 - MCP authentication: none
-- Install: `npx -y @violetclaire/popcorn-mcp@0.1.6`
+- Install: `npx -y @violetclaire/popcorn-mcp@0.1.11`
 - Homepage: https://767-2676.com/agent-entry
 - Repository: https://github.com/violetclaire/popcorn-temporal-anchor
 - Package source: https://github.com/violetclaire/popcorn-temporal-anchor/tree/main/packages/mcp
@@ -34,12 +34,12 @@ POPCORN by Briarwood AI provides signed time and task-version evidence for indep
 - `popcorn_verify_v2`: Verify a TAIN 2.0 envelope against retained expected bytes or a digest and nonce.
 
 Both `registry/server.json` and this directory's `server.json` prepare metadata
-version 0.1.10 for the existing registry name, pointing at npm 0.1.6, and the
+version 0.1.11 for the existing registry name, pointing at npm 0.1.11, and the
 two files carry the same content. `server.json` in this directory
 (`packages/mcp/server.json`) is the published one: it is the file published
 to the registry, and `registry/server.json` is a synced copy of it. The
 metadata version already in the registry cannot be republished, so this
-prepared version syncs up to the fresh version 0.1.10. npm 0.1.6 publication
+prepared version syncs up to the fresh version 0.1.11. npm 0.1.11 publication
 is confirmed. Prepared files are not evidence of registry publication.
 
 ### Paid tools
