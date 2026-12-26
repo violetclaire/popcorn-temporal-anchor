@@ -1,0 +1,54 @@
+Git commit dates and SSH signature verification
+Local test on December 26, 2026 (UTC)
+
+The local clock read December 26. The test set both Git date fields to
+December 25 before signing an empty commit with a temporary SSH key.
+Git verified the signature against the key in the local allowed signers
+file. The signature alone cannot establish that the commit existed on
+December 25. No external clock or witness service took part in this test.
+
+ORIGINAL TERMINAL OUTPUT
+
+git version 2.56.1
+Time of local test: 2026-12-26T17:17:47Z
+Author date: 2026-12-25T17:17:47+00:00
+Commit date: 2026-12-25T17:17:47+00:00
+Good "git" signature for example@example.invalid with ED25519 key SHA256:VSF9sW66YNOtC74TehKszHH4/7Xrs1Y+cOcdElKQ8n4
+
+Exit status 0
+
+ORIGINAL SHELL COMMANDS
+
+set -eu
+testdir=$(mktemp -d)
+trap 'rm -rf -- "$testdir"' EXIT
+export HOME="$testdir" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+cd "$testdir"
+git --version
+git init --quiet
+ssh-keygen -q -t ed25519 -N '' -C 'local-test' -f "$testdir/key"
+printf 'example@example.invalid %s\n' "$(cat "$testdir/key.pub")" > "$testdir/signers"
+git config --local user.name "Example"
+git config --local user.email "example@example.invalid"
+git config --local gpg.format ssh
+git config --local gpg.ssh.allowedSignersFile "$testdir/signers"
+git config --local user.signingkey "$testdir/key"
+printf 'Time of local test: '
+date -u +%FT%TZ
+yesterday=$(date -u -d 'yesterday' +%FT%TZ)
+GIT_AUTHOR_DATE="$yesterday" GIT_COMMITTER_DATE="$yesterday" git commit --quiet --allow-empty -S -m "Local date test"
+git log -1 --format='Author date: %aI%nCommit date: %cI'
+git verify-commit HEAD
+
+REPRODUCING THE TEST
+
+Run the command block in a fresh Bash process on Linux with GNU date,
+Git with SSH signing support, and OpenSSH's ssh-keygen. The test uses
+a temporary directory and removes it when the process exits. Each run
+uses the local clock and a fresh test key, so timestamps and the key
+fingerprint will vary. The original temporary repository and key were
+removed on exit. This transcript records the run.
+
+Git documentation
+https://git-scm.com/docs/git-commit#_commit_information
+https://git-scm.com/docs/git-verify-commit
